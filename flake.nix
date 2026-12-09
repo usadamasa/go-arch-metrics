@@ -72,7 +72,7 @@
             version = (builtins.fromJSON (builtins.readFile ./.claude-plugin/plugin.json)).version;
             src = self;
             # go.mod / go.sum を変えたら付け直す。CI の nix build が hash mismatch の got: で正しい値を出す
-            vendorHash = "sha256-RDEJoMP0y1yFM/llIT+s/5MPtbZw1sk7W25cz3mr+ko=";
+            vendorHash = "sha256-A9Zl4ZRy4RRwAmjSEx7TmGtKbH7YgPZczoA4PQlntRw=";
             subPackages = [
               "cmd/analyze-arch-lint"
               "cmd/analyze-modularity"

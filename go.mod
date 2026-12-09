@@ -6,7 +6,7 @@ go 1.27.4
 
 require (
 	github.com/securego/gosec/v2 v2.30.0
-	golang.org/x/crypto/x509roots/fallback v0.0.0-20261123192653-4dc4fb521066
+	golang.org/x/crypto/x509roots/fallback v0.0.0-20261204221139-988db5b9fb6e
 	golang.org/x/tools v0.53.0
 	golang.org/x/vuln v1.10.0
 	gopkg.in/yaml.v3 v3.0.1
