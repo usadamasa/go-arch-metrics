@@ -1,8 +1,8 @@
 module github.com/usadamasa/go-arch-metrics
 
-// go1.27.4 で net/http と cmd/go などの脆弱性 (CVE-2026-97054、CVE-2026-97033〜97043) が直った。
+// net/http と encoding/json の脆弱性は go1.27.5 で修正された。
 // GOTOOLCHAIN=local の手元ビルドでも、これより古い Go では失敗させる
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/securego/gosec/v2 v2.30.0
