@@ -1,0 +1,74 @@
+name: claude-review
+
+# ラベル claude-review を付けた PR を、gh-manage の共有の action で Claude にレビューさせる。
+# 仕組み・入力・出力・ラベルの意味は usadamasa/gh-manage の actions/claude-review/README.md にある。
+# ファイル名は gh-manage の actions_policies (workflow_path) と揃える。
+on:
+  pull_request_target:
+    types:
+      - labeled
+
+# claude-review ラベルの run だけを PR ごとの group にまとめ、前の run を取り消す。
+# ほかのラベルの付与は run ごとの group にして、レビュー中の run を取り消させない
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}-${{ github.event.label.name == 'claude-review' && 'review' || github.run_id }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  # Claude を呼ぶ job。token は読み取りだけにする
+  judge:
+    if: github.event.label.name == 'claude-review'
+    runs-on: ubuntu-latest
+    # Claude の step はこの timeout で切る (composite の step は timeout-minutes を持てない)
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    # action が出力を返さずに落ちたときも high の error として後段へ渡す
+    outputs:
+      verdict: ${{ steps.review.outputs.verdict }}
+      risk: ${{ steps.review.outputs.risk || 'high' }}
+      source: ${{ steps.review.outputs.source || 'error' }}
+      head-sha: ${{ github.event.pull_request.head.sha }}
+    steps:
+      # ref を指定しない checkout は base を取る。claude-code-action は workspace に git の repository を要する
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - id: review
+        uses: usadamasa/gh-manage/actions/claude-review@main
+        with:
+          claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # plugin の manifest、skill が実行する script、release の設定、自身の lint が読む go-arch-lint の設定、
+          # 埋め込みの roots で TLS を検証する vulncheck、go generate が実行する生成器
+          high-risk-paths: |
+            ^\.claude-plugin/
+            ^skills/[^/]+/scripts/
+            ^\.tagpr$
+            ^\.go-arch-lint\.ya?ml$
+            ^cmd/vulncheck/
+            ^internal/schema/generate\.go$
+          review-instructions: |
+            このリポジトリは Go アーキテクチャメトリクスの Claude Code plugin (skill と、skill が呼ぶ Go の CLI)。
+            `task lint` が自身に掛ける `analyze-arch-lint --strict` と `analyze-modularity --strict` の判定を緩める変更 (しきい値、除外、exit code) は high にする。
+            `skills/measure/references/baseline.schema.json` の既存のキーを消す・改名する・型を変える変更 (出力 JSON の互換を壊す変更) も high にする。
+
+  # 判定を書く job。Claude はこの job の token に触れない
+  post:
+    needs:
+      - judge
+    # judge が失敗しても error の high を書く。ラベルの付け直しで取り消された run は書かない
+    if: ${{ !cancelled() && github.event.label.name == 'claude-review' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      # issues: write はラベルを付け外しする issues API のため
+      issues: write
+      pull-requests: write
+      statuses: write
+    steps:
+      - uses: usadamasa/gh-manage/actions/claude-review-post@main
+        with:
+          verdict: ${{ needs.judge.outputs.verdict }}
