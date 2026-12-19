@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.1219.0](https://github.com/usadamasa/go-arch-metrics/compare/2026.1214.0...2026.1219.0) - 2026-12-19
+
+### Dependencies
+- chore(deps): x509roots/fallback を v0.0.0-20261215175312-e3d827ec6894 に上げる by @usadamasa-tagpr[bot] in https://github.com/usadamasa/go-arch-metrics/pull/126
+- chore(deps): Bump golang.org/x/vuln from 1.10.0 to 1.11.0 by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/129
+- chore(deps): Bump nixpkgs from `2786a2a` to `a349d4b` by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/131
+### Other Changes
+- build: gh-manage をタグで呼び、更新を Dependabot で受け取れるようにする by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/128
+
 ## [2026.1214.0](https://github.com/usadamasa/go-arch-metrics/compare/2026.1114.0...2026.1214.0) - 2026-12-14
 
 ### Dependencies
