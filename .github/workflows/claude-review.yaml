@@ -40,13 +40,10 @@ jobs:
         uses: usadamasa/gh-manage/actions/claude-review@v2026.1217.0
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # plugin の manifest、skill が実行する script、release の設定、自身の lint が読む go-arch-lint の設定、
-          # 埋め込みの roots で TLS を検証する vulncheck、go generate が実行する生成器
           high-risk-paths: |
             ^\.claude-plugin/
             ^skills/[^/]+/scripts/
             ^\.tagpr$
-            ^\.go-arch-lint\.ya?ml$
             ^cmd/vulncheck/
             ^internal/schema/generate\.go$
           review-instructions: |
