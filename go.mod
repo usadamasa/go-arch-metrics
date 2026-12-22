@@ -6,7 +6,7 @@ go 1.27.5
 
 require (
 	github.com/securego/gosec/v2 v2.30.0
-	golang.org/x/crypto/x509roots/fallback v0.0.0-20261215175312-e3d827ec6894
+	golang.org/x/crypto/x509roots/fallback v0.0.0-20261221220334-4677eb4e1796
 	golang.org/x/tools v0.54.0
 	golang.org/x/vuln v1.11.0
 	gopkg.in/yaml.v3 v3.0.1
