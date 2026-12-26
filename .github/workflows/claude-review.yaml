@@ -37,7 +37,7 @@ jobs:
         with:
           persist-credentials: false
       - id: review
-        uses: usadamasa/gh-manage/actions/claude-review@v2026.1217.0
+        uses: usadamasa/gh-manage/actions/claude-review@v2026.1220.2
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           high-risk-paths: |
@@ -66,6 +66,6 @@ jobs:
       pull-requests: write
       statuses: write
     steps:
-      - uses: usadamasa/gh-manage/actions/claude-review-post@v2026.1217.0
+      - uses: usadamasa/gh-manage/actions/claude-review-post@v2026.1220.2
         with:
           verdict: ${{ needs.judge.outputs.verdict }}
