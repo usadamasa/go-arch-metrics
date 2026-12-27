@@ -45,7 +45,8 @@ task が何を回すかは `task --list` を見る (各 task の説明は `Taskf
 
 PR を出す前にこの全部を通す。job の定義は `.github/workflows/ci.yaml`。
 コードが変わらなくても新しく公開された脆弱性を拾うため、`.github/workflows/vulncheck.yaml` が
-`task vulncheck` を週次で回す。
+`task vulncheck` (symbol モード) を週次で回し、合否を決める。続けて回す `task vulncheck:module` は
+到達しない脆弱性や修正版の無い脆弱性でも落ちるので、結果を job summary に出すだけにする。
 
 ## つまずきどころ
 
