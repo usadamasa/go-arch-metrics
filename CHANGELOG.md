@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.1220.0](https://github.com/usadamasa/go-arch-metrics/compare/2026.1219.0...2026.1220.0) - 2026-12-20
+
+### Dependencies
+- chore(deps): Bump nixpkgs from `a349d4b` to `0e38b80` by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/132
+### Other Changes
+- ci: claude-review の high-risk-paths を、このリポジトリで足す分だけにする by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/134
+
 ## [2026.1219.0](https://github.com/usadamasa/go-arch-metrics/compare/2026.1214.0...2026.1219.0) - 2026-12-19
 
 ### Dependencies
