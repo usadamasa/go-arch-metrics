@@ -47,6 +47,9 @@ PR を出す前にこの全部を通す。job の定義は `.github/workflows/ci
 コードが変わらなくても新しく公開された脆弱性を拾うため、`.github/workflows/vulncheck.yaml` が
 `task vulncheck` (symbol モード) を週次で回し、合否を決める。続けて回す `task vulncheck:module` は
 到達しない脆弱性や修正版の無い脆弱性でも落ちるので、結果を job summary に出すだけにする。
+最後に `nix build` した packages.default のバイナリへ `task vulncheck:binary` (binary モード) をかける。
+symbol と module のモードは devShell の Go で標準ライブラリの版を判定するので、go_latest でビルドする
+配布バイナリの Go はこのステップだけが見る。到達の判定が粗いので、これも job summary に出すだけにする。
 
 ## つまずきどころ
 

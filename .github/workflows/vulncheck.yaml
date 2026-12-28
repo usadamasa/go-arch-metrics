@@ -37,3 +37,19 @@ jobs:
       - name: Write module scan to summary
         if: ${{ !cancelled() }}
         run: printf '## govulncheck -scan module\n\n```\n%s\n```\n' "$(cat vulncheck-module.txt)" >> "$GITHUB_STEP_SUMMARY"
+
+      # 上の 2 つは devShell の Go で標準ライブラリの版を判定する。packages.default は go_latest でビルドするので、
+      # 利用側が動かすバイナリそのものを binary モードで見る。到達の判定が粗いので job の合否には入れない
+      - name: Build packages.default
+        if: ${{ !cancelled() }}
+        run: nix build .#default --out-link result -L
+
+      - name: Run govulncheck (binary)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        shell: bash
+        run: task vulncheck:binary 2>&1 | tee vulncheck-binary.txt
+
+      - name: Write binary scan to summary
+        if: ${{ !cancelled() }}
+        run: printf '## govulncheck -mode binary\n\n```\n%s\n```\n' "$(cat vulncheck-binary.txt)" >> "$GITHUB_STEP_SUMMARY"
