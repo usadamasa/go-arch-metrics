@@ -30,7 +30,7 @@ go test -coverprofile=coverage.out ./...
 
 ### base と比べて判定する (`--baseline`)
 
-揮発の窓は判定する変更自身の commit も含むので、よく触るパッケージは中身によらず落ちうる。
+揮発の判定で数える直近 200 commit には、判定する変更自身の commit も入るので、よく触るパッケージは中身によらず落ちうる。
 base の commit で測ったレポートを `--baseline` に渡すと、base から D を悪くしたパッケージだけを落とす。
 判定の規則は `go-arch-metrics:evaluate` の `references/thresholds.md`「base との比較」。
 

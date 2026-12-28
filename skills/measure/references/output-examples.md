@@ -133,9 +133,8 @@ exit code は指摘ありでも実行の失敗でも 1 なので、arch-baseline
 
 `structurally_constrained: true` (Ce=0 の葉パッケージ) の D=1.0 は構造的制約で、設計上の問題とは限らない。
 
-`volatility` は直近の窓 (`volatility_window_commits`) でパッケージのコードを変えた commit 数 (`recent_commit_count`。
-コメントと空白だけの変更は数えない) から決まる
-(`volatile` / `non_volatile` / `unmeasured`)。
+`volatility` (`volatile` / `non_volatile` / `unmeasured`) は、パッケージのコードを変えた commit 数 (`recent_commit_count`) から決まる。
+数える範囲は HEAD から遡った直近の commit (`volatility_window_commits` 件。merge を除く) で、コメントと空白だけの変更は数えない。
 shallow clone などで測れなければ `volatility` は `unmeasured`、`recent_commit_count` は出ず、
 `summary.main_sequence.volatility_unmeasured_reason` に理由が入る。判定は `go-arch-metrics:evaluate` の
 `references/thresholds.md`。

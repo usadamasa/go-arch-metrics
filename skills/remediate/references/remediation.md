@@ -407,11 +407,11 @@ D > 0.5 のパッケージ
 
 | 評価軸 | 要注意サイン | 対処 |
 |--------|------------|------|
-| 変更頻度 (churn) | `main_sequence.volatility` が `volatile` (直近の窓で `recent_commit_count` がしきい値以上) | 変わる部分と変わらない部分を分割し、変わる側の Ca を下げる |
+| 変更頻度 (churn) | `main_sequence.volatility` が `volatile` (直近 200 commit のうち、コードを変えた commit の数 `recent_commit_count` が 5 以上。どちらも既定値) | 変わる部分と変わらない部分を分割し、変わる側の Ca を下げる |
 | 依存数 (Ca) | Ca が非常に大きい (例: >5) | 多くのパッケージから依存されている安定コア。依存元ごとの使われ方を見て、関心ごとで分割する |
 | 責務の範囲 | LOC が外れ値 | パッケージ分割を検討 |
 
-窓としきい値は `go-arch-metrics:evaluate` の `references/thresholds.md` の「非揮発」。
+数える範囲としきい値は `go-arch-metrics:evaluate` の `references/thresholds.md` の「非揮発」。
 
 Zone の定義と構造的制約の根拠は `go-arch-metrics:evaluate` の
 `references/thresholds.md`。
