@@ -1,12 +1,9 @@
 ---
 name: remediate
 description: >-
-  Use when fixing Go architecture metric violations: inverted dependencies, high cognitive
-  complexity, deep nesting, oversized public API surface, packages far from the Main Sequence,
-  and `.go-arch-lint.yml` configs that have degraded into a copy of the package tree.
-  Triggers for requests like "improve testability", "public ratio を下げたい",
-  "unreferenced_exported を直したい",
-  "モジュール化の目的から逸脱している", "循環参照を解消したい".
+  Use when fixing Go architecture metric violations: inverted or cyclic dependencies, high
+  complexity, oversized public API surface, or a `.go-arch-lint.yml` that has degraded into
+  a copy of the package tree.
 ---
 
 # 違反の是正

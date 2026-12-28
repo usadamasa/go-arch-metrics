@@ -1,11 +1,9 @@
 ---
 name: evaluate
 description: >-
-  Use when interpreting Go architecture metrics: comparing measured numbers against thresholds,
-  classifying violations, and deciding what to fix first. Also covers the health of the
-  `.go-arch-lint.yml` itself — when the config has grown long or components have become 1:1
-  with packages. Triggers for requests like "依存ルールの健全性を評価して",
-  ".go-arch-lint.yml が長大化した", "どこから直すべき", "この数値はまずいのか".
+  Use when interpreting Go architecture metrics: judging measured numbers against thresholds,
+  deciding what to fix first, or assessing the health of a `.go-arch-lint.yml` that has grown
+  long or become 1:1 with packages.
 ---
 
 # 測定結果の評価
