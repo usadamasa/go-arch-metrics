@@ -4,6 +4,7 @@ description: >-
   Use when interpreting Go architecture metrics: judging measured numbers against thresholds,
   deciding what to fix first, or assessing the health of a `.go-arch-lint.yml` that has grown
   long or become 1:1 with packages.
+  Triggers: "依存ルールの健全性を評価して", "どこから直すべき", "この数値はまずいのか".
 ---
 
 # 測定結果の評価
