@@ -2,9 +2,8 @@
 name: measure
 description: >-
   Use when asked to measure the current architecture quality of a Go project — running the
-  metrics tools and collecting the numbers without judging them.
-  Triggers for requests like "measure code quality", "ベースラインを取って",
-  "アーキテクチャメトリクスを測って", "今の複雑度どれくらい".
+  metrics tools and collecting a baseline of numbers without judging them.
+  Triggers: "ベースラインを取って", "アーキテクチャメトリクスを測って", "今の複雑度どれくらい".
 ---
 
 # ベースライン測定

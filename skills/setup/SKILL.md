@@ -3,8 +3,7 @@ name: setup
 description: >-
   Use when introducing Go architecture metrics tooling to a project: listing the required
   tools, writing `.golangci.yml` / `.go-arch-lint.yml`, and wiring the checks into CI.
-  Triggers for requests like "set up go-arch-lint", "configure golangci-lint for metrics",
-  "メトリクスを CI に入れたい", "アーキテクチャメトリクスを導入したい".
+  Triggers: "メトリクスを CI に入れたい", "アーキテクチャメトリクスを導入したい".
 ---
 
 # ツール導入と設定ファイルの配置
