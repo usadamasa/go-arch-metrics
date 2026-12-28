@@ -65,8 +65,8 @@ issue の本文に書くもの:
 
 ## Distance を読む前に確認すること
 
-D = |A + I - 1| > 0.5 のパッケージは、そのまま違反として数えない。
-`zone` と `structurally_constrained` を先に見る:
+D = |A + I - 1| > 0.5 のパッケージすべてに対処が要るわけではない。
+対処が要るかは、`zone` と `structurally_constrained` を先に見て決める。
 
 ```
 D > 0.5 のパッケージ

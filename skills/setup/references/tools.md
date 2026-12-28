@@ -285,7 +285,7 @@ analyze-modularity --strict .
 # 判定の結果だけを受け取る (stdout にレポートを出さない。通れば無出力)
 analyze-modularity --strict --quiet .
 
-# 揮発性の窓としきい値 (既定は直近 200 commit で 5 回以上触られたら揮発)
+# 揮発性を数える commit の範囲としきい値 (既定は直近 200 commit で 5 回以上触られたら揮発)
 analyze-modularity --volatility-window 200 --volatile-commits 5 .
 
 # base の測定結果と比べ、D を悪くしたパッケージだけを落とす
@@ -293,7 +293,7 @@ analyze-modularity --strict --baseline base.json .
 ```
 
 揮発性は git の履歴から測る。shallow clone では測らず、Zone of Pain をすべて揮発として扱う
-(stderr に 1 行出る)。窓としきい値の根拠は `go-arch-metrics:evaluate`。
+(stderr に 1 行出る)。数える範囲としきい値の根拠は `go-arch-metrics:evaluate`。
 
 ---
 
