@@ -50,3 +50,19 @@ tasks:
     cmds:
       # -scan module はルートに Go ファイルが無いと落ちるので、main パッケージのディレクトリで回す
       - go run ./cmd/vulncheck -C cmd/vulncheck -scan module
+
+  vulncheck:binary:
+    desc: ビルド済みの配布バイナリを govulncheck の binary モードで検査 (週次の vulncheck workflow が結果を表示する)
+    # symbol と module のモードは標準ライブラリの版を「検査を動かしている Go」(devShell の Go) で判定する。
+    # binary モードはバイナリに埋め込まれたビルド情報を読むので、packages.default をビルドした Go
+    # (go_latest) の標準ライブラリを見られる。到達の判定は粗くなるため、合否には入れない
+    vars:
+      BIN_DIR: '{{.BIN_DIR | default "result/bin"}}'
+    cmds:
+      - |
+        rc=0
+        for bin in "{{.BIN_DIR}}"/*; do
+          printf '%s\n' "--- ${bin} ---"
+          go run ./cmd/vulncheck -mode binary "$bin" || rc=1
+        done
+        exit "$rc"
