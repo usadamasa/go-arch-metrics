@@ -5,7 +5,7 @@ module github.com/usadamasa/go-arch-metrics
 go 1.27.5
 
 require (
-	github.com/securego/gosec/v2 v2.30.0
+	github.com/securego/gosec/v2 v2.31.0
 	golang.org/x/crypto/x509roots/fallback v0.0.0-20261215175312-e3d827ec6894
 	golang.org/x/tools v0.54.0
 	golang.org/x/vuln v1.11.0
