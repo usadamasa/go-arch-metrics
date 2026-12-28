@@ -14,7 +14,7 @@ components:
 
 vendors:
   yaml:
-    in: gopkg.in/yaml.v3
+    in: go.yaml.in/yaml/v4
   # cmd/vulncheck が govulncheck を組み込むための 2 つ
   vuln:
     in: golang.org/x/vuln/scan
