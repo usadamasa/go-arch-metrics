@@ -56,4 +56,7 @@ tag に `v` を付けない (`.tagpr` の `vPrefix = false`)。
 `@latest` は default branch の pseudo-version に解決される。tag は plugin と
 GitHub Release のためのもので、Go 側は commit で追う。
 
-release notes の分類は `.github/release.yml` が持つ。
+release notes の分類は `.github/release.yml` が持ち、PR の種類のラベルで分ける。
+
+- PR の本文に、閉じる issue を `Closes #N` で 1 行ずつ書く。pr-labels workflow が issue の種類のラベルを PR へ写す。
+- issue を閉じない PR は、`gh pr create --label` で種類のラベルを付けて作る。選び方は `github-ops:labeling-github-issues` skill。
