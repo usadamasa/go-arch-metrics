@@ -1,5 +1,35 @@
 # Changelog
 
+## [2026.1229.0](https://github.com/usadamasa/go-arch-metrics/compare/2026.1220.0...2026.1229.0) - 2026-12-29
+
+### Features
+- claude-review のリスクを変更の内容で決める gh-manage の版へ上げる by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/141
+- claude-review を上限の回数で止める gh-manage の版へ上げる by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/143
+- ci: 低リスクの Dependabot PR に auto-merge を予約する by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/144
+- claude-review が 110,000 bytes までの差分を読む gh-manage v2026.1228.2 へ上げる by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/147
+- ci: issue のラベルを PR へ写し、リリースノートを種類で分ける by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/148
+- ci: low の PR の自動マージの workflow を足す (dry-run) by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/152
+- ci: 共有の action の固定先を gh-manage v2026.1229.2 へ進める by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/155
+- ci: gh-manage の固定先を v2026.1229.4 へ進める by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/156
+- ci: gh-manage の固定先を v2026.1229.6 へ進める by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/157
+### Bug Fixes
+- ci: govulncheck の合否を symbol モードだけで決める by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/145
+### Refactoring
+- build(nix): Go の差し替えを gh-manage の共有の定義に切り替える by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/146
+- skill の description を引くきっかけだけに縮める by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/149
+- このリポジトリで plugin-dev を有効にする by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/150
+### Documentation
+- docs(skills): 「窓」「違反として数えない」を具体的な書き方に直す by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/154
+### Dependencies
+- chore(deps): Bump actions/create-github-app-token from 3.4.0 to 3.5.0 by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/139
+- chore(deps): Bump Songmu/tagpr from 1.22.0 to 1.22.1 by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/138
+- chore(deps): Bump nixpkgs from `0e38b80` to `23bf328` by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/140
+- chore(deps): Bump github.com/securego/gosec/v2 from 2.30.0 to 2.31.0 by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/136
+- chore(deps): YAML のライブラリを go.yaml.in/yaml/v4 へ乗り換える by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/151
+- chore(deps): x509roots/fallback を v0.0.0-20261222204925-9fdfd382df7f に上げる by @usadamasa-tagpr[bot] in https://github.com/usadamasa/go-arch-metrics/pull/135
+### Other
+- ci: 週次の vulncheck で配布バイナリを binary モードでも検査する by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/153
+
 ## [2026.1220.0](https://github.com/usadamasa/go-arch-metrics/compare/2026.1219.0...2026.1220.0) - 2026-12-20
 
 ### Dependencies
