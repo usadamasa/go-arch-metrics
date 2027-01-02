@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: usadamasa/gh-manage/actions/setup-nix@v2026.1231.0
+      - uses: usadamasa/gh-manage/actions/setup-nix@v2027.0102.0
         with:
           cache: false
 
