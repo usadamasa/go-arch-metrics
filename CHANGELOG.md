@@ -1,5 +1,15 @@
 # Changelog
 
+## [2027.0102.0](https://github.com/usadamasa/go-arch-metrics/compare/2026.1231.0...2027.0102.0) - 2027-01-02
+
+### Dependencies
+- chore(deps): Bump patch-go from `e555d0d` to `ecaca13` by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/165
+- chore(deps): Bump nixpkgs from `23bf328` to `c4761e9` by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/164
+- chore(deps): Bump usadamasa/gh-manage from 2026.1229.6 to 2027.0102.0 in the gh-manage group by @dependabot[bot] in https://github.com/usadamasa/go-arch-metrics/pull/163
+### Other
+- ci: gh-manage の固定先を v2027.0102.0 へ進める by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/160
+- ci: Dependabot が gh-manage の更新を毎日見る by @usadamasa in https://github.com/usadamasa/go-arch-metrics/pull/162
+
 ## [2026.1231.0](https://github.com/usadamasa/go-arch-metrics/compare/2026.1229.0...2026.1231.0) - 2026-12-31
 
 ### Bug Fixes
